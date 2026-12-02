@@ -1114,8 +1114,74 @@ public class SimplifiedChinese extends Language {
         yml.addDefault(Messages.SPECIAL_ITEMS_PROTECTION_WALL_COOLDOWN, "&c你需要等待&e {s} &c秒后才能再次使用防守墙");
         yml.addDefault(Messages.SPECIAL_ITEMS_WARP_POWDER_COOLDOWN, "&c你需要等待&e {s} &c秒后才能再次使用回城卷轴");
         yml.addDefault(Messages.SPECIAL_ITEMS_WARP_POWDER_CANCELLED, "&e回城卷轴已取消");
+        addSetupEditorMessages(yml);
         save();
         setPrefix(m(Messages.PREFIX));
         setPrefixStatic(m(Messages.PREFIX));
+    }
+
+    /**
+     * Arena setup editor texts.
+     */
+    private void addSetupEditorMessages(YamlConfiguration yml) {
+        String root = "setup-editor.";
+        /* A previous build wrote menu.lobby.lore-set, which turned menu.lobby into a section. */
+        if (yml.isConfigurationSection(root + "menu.lobby")) {
+            yml.set(root + "menu.lobby", null);
+        }
+        yml.addDefault(root + "item.menu.name", "&e编辑菜单");
+        yml.addDefault(root + "item.menu.lore", java.util.Collections.singletonList("&7右键打开编辑菜单"));
+        yml.addDefault(root + "item.align-angle.name", "&e对齐视角");
+        yml.addDefault(root + "item.align-angle.lore", java.util.Collections.singletonList("&7右键把视角吸附到 22.5°"));
+        yml.addDefault(root + "item.align-location.name", "&e对齐位置");
+        yml.addDefault(root + "item.align-location.lore", java.util.Collections.singletonList("&7右键把坐标吸附到 0.5 格"));
+
+        yml.addDefault(root + "menu.title", "&8编辑地图");
+        yml.addDefault(root + "menu.lobby", "&f设置等待大厅");
+        yml.addDefault(root + "menu.spectator", "&f设置旁观者出生点");
+        yml.addDefault(root + "menu.waiting-pos1", "&f设置大厅区域 A");
+        yml.addDefault(root + "menu.waiting-pos2", "&f设置大厅区域 B");
+        yml.addDefault(root + "menu.teams", "&f编辑队伍");
+        yml.addDefault(root + "menu.bed", "&f设置队伍床");
+        yml.addDefault(root + "menu.spawn", "&f设置队伍出生点");
+        yml.addDefault(root + "menu.shop", "&f设置队伍商店");
+        yml.addDefault(root + "menu.upgrade", "&f设置队伍升级点");
+        yml.addDefault(root + "menu.nearest-team-hint", "&7自动识别你身边的队伍");
+        yml.addDefault(root + "menu.generators", "&f设置资源生成点");
+        yml.addDefault(root + "menu.type", "&f设置游戏模式");
+        yml.addDefault(root + "menu.save", "&b保存地图");
+        yml.addDefault(root + "menu.enable", "&a启用地图");
+        yml.addDefault(root + "menu.disable", "&c停用地图");
+        yml.addDefault(root + "menu.back", "&f返回");
+
+        yml.addDefault(root + "lore.click", "&e点击设置！");
+        yml.addDefault(root + "lore.apply", "&e点击应用！");
+        yml.addDefault(root + "lore.remove", "&c点击移除！");
+        yml.addDefault(root + "lore.add", "&a点击添加！");
+        yml.addDefault(root + "lore.done", "&a已设置！");
+        yml.addDefault(root + "lore.missing", "&c未设置");
+        yml.addDefault(root + "lore.close", "&7关闭菜单");
+        yml.addDefault(root + "lore.team-size", "&e每队最多 &c{players} &e人");
+
+        yml.addDefault(root + "generator.team", "&f队伍资源点");
+        yml.addDefault(root + "generator.team-hint", "&7自动识别你身边的队伍，就近放置");
+        yml.addDefault(root + "generator.diamond", "&b钻石生成点");
+        yml.addDefault(root + "generator.emerald", "&2绿宝石生成点");
+        yml.addDefault(root + "generator.remove", "&c移除资源点");
+        yml.addDefault(root + "generator.remove-hint", "&7站到生成点 2 格内再点击");
+
+        yml.addDefault(root + "type.solo", "&fSolo");
+        yml.addDefault(root + "type.doubles", "&fDoubles");
+        yml.addDefault(root + "type.3v3v3v3", "&f3v3v3v3");
+        yml.addDefault(root + "type.4v4v4v4", "&f4v4v4v4");
+        yml.addDefault(root + "type.note", "&7同时设置每队人数与地图分组");
+
+        yml.addDefault(root + "message.no-session", "&c你不在编辑模式中！");
+        yml.addDefault(root + "message.no-room", "&c物品栏空间不足！");
+
+        yml.addDefault(root + "team.status.set", "&a已设置");
+        yml.addDefault(root + "team.status.missing", "&c未设置");
+        yml.addDefault(root + "team.tooltip.add", "&a点击创建该队伍");
+        yml.addDefault(root + "team.tooltip.remove", "&c点击删除该队伍");
     }
 }

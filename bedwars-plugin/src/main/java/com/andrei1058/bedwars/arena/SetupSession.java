@@ -28,6 +28,7 @@ import com.andrei1058.bedwars.api.events.server.SetupSessionStartEvent;
 import com.andrei1058.bedwars.api.server.ISetupSession;
 import com.andrei1058.bedwars.api.server.ServerType;
 import com.andrei1058.bedwars.api.server.SetupType;
+import com.andrei1058.bedwars.arena.setup.editor.SetupEditorItems;
 import com.andrei1058.bedwars.commands.bedwars.MainCommand;
 import com.andrei1058.bedwars.configuration.ArenaConfig;
 import com.andrei1058.bedwars.support.paper.TeleportManager;
@@ -163,6 +164,7 @@ public class SetupSession implements ISetupSession {
      * End setup session
      */
     public void done() {
+        SetupEditorItems.clear(getPlayer());
         BedWars.getAPI().getRestoreAdapter().onSetupSessionClose(this);
         getSetupSessions().remove(this);
         if (BedWars.getServerType() != ServerType.BUNGEE) {
@@ -243,6 +245,7 @@ public class SetupSession implements ISetupSession {
         w.setGameRuleValue("doMobSpawning", "false");
         Bukkit.getPluginManager().callEvent(new SetupSessionStartEvent(this));
         setStarted(true);
+        SetupEditorItems.give(player);
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (String team : getTeams()) {

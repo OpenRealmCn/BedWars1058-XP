@@ -267,7 +267,9 @@ public class BedWars extends JavaPlugin {
                 new Inventory(), new Interact(), new RefreshGUI(), new HungerWeatherSpawn(), new CmdProcess(),
                 new FireballListener(), new EggBridge(), new SpectatorListeners(), new BaseListener(),
                 new TargetListener(), new LangListener(), new Warnings(this), new ChatAFK(),
-                new GameEndListener(), new DefaultStatsHandler(), new PickupItemListener()
+                new GameEndListener(), new DefaultStatsHandler(), new PickupItemListener(),
+                new com.andrei1058.bedwars.arena.setup.editor.SetupEditorListener(),
+                new com.andrei1058.bedwars.arena.setup.editor.SetupEditorAlignListener()
         );
 
         if (config.getBoolean(ConfigPath.GENERAL_CONFIGURATION_HEAL_POOL_ENABLE)) {
